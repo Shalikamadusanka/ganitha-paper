@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ගණිත පත්‍ර සාදන්නා</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700&family=Gemunu+Libre:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Serif+Sinhala:wght@400;700&family=Stick+No+Bills:wght@400;700&family=Yaldevi:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.101.2/dist/mathlive-fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.101.2/dist/mathlive-static.css">
+<link rel="stylesheet" href="style.css">
+<style id="pageStyle"></style>
+</head>
+<body>
+<header id="bar">
+  <strong>ගණිත පත්‍ර සාදන්නා</strong>
+  <button id="btnNew">අලුත්</button>
+  <button id="btnOpen">Open</button>
+  <button id="btnSave">Save</button>
+  <label><input type="checkbox" id="chkAnswers"> පිළිතුරු පෙන්වන්න</label>
+  <label><input type="checkbox" id="chkSinglish"> Singlish → සිංහල</label>
+  <button id="btnHelp">උදව්</button>
+  <button id="btnPrint" class="primary">Print / PDF</button>
+  <input type="file" id="fileOpen" accept=".json" hidden>
+</header>
+
+<main>
+  <aside id="left">
+    <h3>එකතු කරන්න</h3>
+    <div id="addButtons"></div>
+    <button id="btnStock">★ මගේ stock එක / ලෑස්ති රූප</button>
+    <h3>පත්‍රයේ සැකසුම්</h3>
+    <div id="settings"></div>
+  </aside>
+
+  <section id="stage"><div id="sheet"></div></section>
+
+  <aside id="right">
+    <div id="editor"></div>
+  </aside>
+</main>
+
+<dialog id="mathDialog">
+  <h3>ගණිත ප්‍රකාශනයක්</h3>
+  <div id="mathHost"></div>
+  <div id="mathSymbols"></div>
+  <p class="hint">කෙලින්ම type කරන්න. / ගැහුවම භාගයක්, ^ ගැහුවම බලයක් හැදෙනවා.</p>
+  <div class="row">
+    <button id="mathCancel">අවලංගු</button>
+    <button id="mathOk" class="primary">ඇතුළත් කරන්න</button>
+  </div>
+</dialog>
+
+<dialog id="stockDialog">
+  <form id="stockSave">
+    <label>නම <input id="stockName" type="text" autocomplete="off"></label>
+    <button class="primary">තෝරපු කොටස stock එකට දාන්න</button>
+  </form>
+  <input id="stockFind" type="search" placeholder="නමින් හොයන්න" aria-label="නමින් හොයන්න">
+  <h3>මගේ stock එක</h3>
+  <div id="stockMine" class="cards"></div>
+  <h3>ලෑස්ති ජ්‍යාමිතික රූප</h3>
+  <div id="stockReady" class="cards"></div>
+  <div class="row">
+    <button id="stockExport">Stock එක file එකකට</button>
+    <button id="stockImport">File එකකින් ගන්න</button>
+    <button id="stockClose" class="primary">වහන්න</button>
+  </div>
+  <input type="file" id="stockFile" accept=".json" hidden>
+</dialog>
+
+<dialog id="helpDialog">
+  <h3>Singlish type කරන හැටි</h3>
+  <p>"Singlish → සිංහල" tick කරලා type කරන්න. වචනයට පසු space එකක් ගැහුවම සිංහල වෙනවා.</p>
+  <table>
+    <tr><td>a aa A Aa</td><td>අ ආ ඇ ඈ</td></tr>
+    <tr><td>i ii u uu</td><td>ඉ ඊ උ ඌ</td></tr>
+    <tr><td>e ee o oo</td><td>එ ඒ ඔ ඕ</td></tr>
+    <tr><td>t d th dh</td><td>ට ඩ ත ද</td></tr>
+    <tr><td>N L sh Sh</td><td>ණ ළ ශ ෂ</td></tr>
+    <tr><td>Th Dh bh ch</td><td>ථ ධ භ ච</td></tr>
+    <tr><td>zg zd zdh B</td><td>ඟ ඬ ඳ ඹ</td></tr>
+    <tr><td>x H R GN</td><td>ං ඃ ඍ/ෘ ඤ</td></tr>
+  </table>
+  <p class="hint">උදා: ganithaya → ගනිතය, gaNithaya → ගණිතය, prashnaya → ප්‍රශ්නය. $...$ ඇතුළේ තියෙන ගණිත කොටස් වෙනස් වෙන්නේ නැහැ.</p>
+  <div class="row"><button onclick="this.closest('dialog').close()">හරි</button></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/mathlive@0.101.2/dist/mathlive.min.js"></script>
+<script src="singlish.js"></script>
+<script src="graphs.js"></script>
+<script src="venn.js"></script>
+<script src="sketch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
